@@ -135,3 +135,52 @@ export function makePdf(pages) { // pages: [{jpeg:Uint8Array,w,h}]
   const out = new Uint8Array(len); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
 }
 export function toB64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+
+// ---------- advanced table cleaning ----------
+const pad2 = n => String(n).padStart(2, '0');
+// Egyptian convention: day/month/year. Returns YYYY-MM-DD or null.
+export function normDate(v) {
+  const s = normDigits(String(v ?? '')).trim();
+  let m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
+  let y, mo, d;
+  if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2}|\d{4})$/))) { d = +m[1]; mo = +m[2]; y = +m[3]; if (y < 100) y += y < 70 ? 2000 : 1900; }
+  else return null;
+  if (mo < 1 || mo > 12 || d < 1 || d > 31 || y < 1900 || y > 2100) return null;
+  const dt = new Date(Date.UTC(y, mo - 1, d)); if (dt.getUTCMonth() !== mo - 1) return null;
+  return `${y}-${pad2(mo)}-${pad2(d)}`;
+}
+// "١٬٢٣٤٫٥ ج.م" / "1,234.50" / "EGP 1 234" -> "1234.5". Returns null if it is not a clean number-with-decoration.
+export function normNumberCell(v) {
+  let s = normDigits(String(v ?? '')).replace(/[٬،]/g, ',').replace(/٫/g, '.').trim();
+  const m = s.match(/^(?:[A-Za-z$€£]{0,4}\s?|ج\.?م\.?\s?)(-?[\d][\d,\s]*(?:\.\d+)?)\s*(?:ج\.?م\.?|جنيه|EGP|LE|L\.E|%|[A-Za-z$€£]{0,4})?$/);
+  if (!m) return null;
+  const n = m[1].replace(/[,\s]/g, ''); if (!/^-?\d+(\.\d+)?$/.test(n)) return null;
+  return String(parseFloat(n));
+}
+export function findDuplicates(rows, header = true) {
+  const map = new Map();
+  rows.forEach((r, i) => { if (i === 0 && header) return; const k = r.map(c => String(c).trim().toLowerCase()).join('\u0001'); if (!r.some(c => String(c).trim() !== '')) return; (map.get(k) || map.set(k, []).get(k)).push(i); });
+  return [...map.values()].filter(g => g.length > 1);
+}
+export function removeDuplicates(rows, header = true) {
+  const groups = findDuplicates(rows, header), drop = new Set(); groups.forEach(g => g.slice(1).forEach(i => drop.add(i)));
+  return { rows: rows.filter((_, i) => !drop.has(i)), removed: drop.size };
+}
+export function advancedClean(rows, o = {}) {
+  const st = { dates: 0, numbers: 0, phones: 0, trimmed: 0, emptyRows: 0 };
+  const before = rows.length;
+  let out = rows.map(r => r.map(c => {
+    let v = c == null ? '' : String(c); const t = v.replace(/[\u200f\u200e\u00a0\u200b]/g, ' ').replace(/\s+/g, ' ').trim(); if (t !== v) st.trimmed++; v = t;
+    if (o.digits) v = normDigits(v);
+    if (o.dates) { const d = normDate(v); if (d && d !== v) { v = d; st.dates++; } }
+    if (o.phones) { const p = o.phoneFn ? o.phoneFn(v) : v; if (p !== v && /^\+?\d{8,15}$/.test(p)) { v = p; st.phones++; } }
+    if (o.numbers && !/^\+?0\d{9,}$/.test(v)) { const n = normNumberCell(v); if (n !== null && n !== v && !(/^\d{4}-\d{2}-\d{2}$/.test(v))) { v = n; st.numbers++; } }
+    return v;
+  }));
+  const w = Math.max(0, ...out.map(r => r.length)); out = out.map(r => { while (r.length < w) r.push(''); return r; });
+  out = out.filter(r => r.some(c => c !== '')); st.emptyRows = before - out.length;
+  const keep = out[0] ? out[0].map((_, j) => out.some(r => r[j] !== '')) : [];
+  out = out.map(r => r.filter((_, j) => keep[j]));
+  return { rows: out, stats: st, dupGroups: findDuplicates(out) };
+}
