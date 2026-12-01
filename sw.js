@@ -1,4 +1,4 @@
-const C='mongez-v5';const A=['./','index.html','app.js','style.css','pdf.worker.min.js','manifest.webmanifest','icon-192.png','icon-512.png','logo.svg'];
+const C='mongez-v6';const A=['./','index.html','app.js','style.css','pdf.worker.min.js','manifest.webmanifest','icon-192.png','icon-512.png','logo.svg'];
 // OCR engine and language models (~8 MB) are NOT precached; they are cached lazily
 // by the fetch handler below the first time the OCR tool is used, then work offline.
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)));self.skipWaiting()});
