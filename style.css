@@ -46,3 +46,13 @@ details{background:#fff;border-radius:12px;padding:8px 12px;border:1px solid #df
 :root[data-theme=dark] details{background:#12201e;border-color:#294542}:root[data-theme=dark] .gh{color:#5eead4}
 input[type=date]{min-height:46px}
 .card:active,.btn:active{transform:scale(.98)}
+
+.diffbox{background:#fff;border:1px solid #dfe7e5;border-radius:12px;padding:12px;line-height:2;white-space:pre-wrap;word-break:break-word}
+ins{background:#bbf7d0;text-decoration:none;border-radius:4px;padding:0 2px}del{background:#fecaca;border-radius:4px;padding:0 2px}
+:root[data-theme=dark] .diffbox{background:#12201e;border-color:#294542}:root[data-theme=dark] ins{background:#14532d}:root[data-theme=dark] del{background:#7f1d1d}
+.irow{display:flex;gap:6px;align-items:center}.irow input{flex:1;min-width:0}.irow .sm{flex:0 0 76px}.irow .x{flex:0 0 44px;padding:0}
+.invimg{width:100%;border-radius:8px;border:1px solid #dfe7e5;background:#fff}
+.fcard{background:#fff;border:1px solid #dfe7e5;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.fcard code{background:#f1f5f4;border-radius:8px;padding:8px;font-size:13px;word-break:break-all;text-align:left}
+.flist{display:flex;flex-direction:column}
+:root[data-theme=dark] .fcard{background:#12201e;border-color:#294542}:root[data-theme=dark] .fcard code{background:#0b1514}
