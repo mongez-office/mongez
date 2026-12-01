@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحميل مُنجِز - أدوات مكتبية مجانية تعمل بدون إنترنت</title>
+<meta name="description" content="حمّل تطبيق مُنجِز للأندرويد: تنظيف الجداول، الفواتير وعروض الأسعار، قراءة النص من الصور، والتلخيص. مجاني ويعمل بدون إنترنت.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,'Noto Naskh Arabic','Noto Sans Arabic',Arial,sans-serif;background:#f4f7f6;color:#1a2421;line-height:1.7}
+.wrap{max-width:680px;margin:0 auto;padding:32px 18px 48px}
+.hero{text-align:center;padding:28px 0 8px}
+.hero img{width:96px;height:96px;border-radius:24px;box-shadow:0 8px 24px #0f766e33}
+h1{font-size:2rem;margin:14px 0 4px;color:#0b3f3a}
+.tag{color:#5b6b66;font-size:1.05rem}
+.ver{display:inline-block;background:#e6f4f1;color:#0f766e;font-weight:700;border-radius:999px;padding:4px 16px;margin:14px 0 6px;font-size:.95rem}
+.date{color:#8a978f;font-size:.85rem}
+.cta{display:flex;flex-direction:column;gap:12px;margin:26px 0}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:1.15rem;border-radius:14px;padding:15px 20px;transition:transform .05s}
+.btn:active{transform:scale(.98)}
+.primary{background:#0f766e;color:#fff;box-shadow:0 6px 18px #0f766e44}
+.secondary{background:#fff;color:#0f766e;border:2px solid #0f766e}
+h2{font-size:1.2rem;color:#0b3f3a;margin:30px 0 12px;border-right:4px solid #0f766e;padding-right:10px}
+ul{list-style:none}
+.hl li{background:#fff;border:1px solid #e3eae8;border-radius:12px;padding:11px 14px;margin-bottom:9px}
+.hl li::before{content:'✅ '}
+.steps{counter-reset:s}
+.steps li{background:#fff;border:1px solid #e3eae8;border-radius:12px;padding:12px 14px 12px 46px;margin-bottom:9px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);background:#0f766e;color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-weight:700;font-size:.85rem}
+.note{background:#fff8e6;border:1px solid #f0dfae;color:#6b5b1e;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:.95rem}
+.links{margin-top:34px;text-align:center;font-size:.95rem}
+.links a{color:#0f766e;text-decoration:none;font-weight:600}
+.links span{color:#b9c4bf;margin:0 8px}
+.foot{text-align:center;color:#8a978f;font-size:.85rem;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="icon-192.png" alt="شعار مُنجِز">
+    <h1>مُنجِز</h1>
+    <p class="tag">أنجز مهامك المكتبية في ثواني — مجاناً وبدون إنترنت</p>
+    <div class="ver" id="ver">الإصدار …</div>
+    <div class="date" id="date"></div>
+  </div>
+
+  <div class="cta">
+    <a class="btn primary" id="apk" href="Mongez.apk">⬇️ تحميل تطبيق الأندرويد (APK)</a>
+    <a class="btn secondary" href="./">🌐 فتح نسخة الويب (تشتغل فوراً من المتصفح)</a>
+  </div>
+
+  <h2>الجديد في هذا الإصدار</h2>
+  <ul class="hl" id="hl"></ul>
+
+  <h2>طريقة تثبيت ملف APK على الأندرويد</h2>
+  <ol class="steps">
+    <li>حمّل الملف من الزر الأخضر فوق.</li>
+    <li>افتح الملف بعد اكتمال التحميل (من الإشعارات أو مدير الملفات).</li>
+    <li>لو ظهرت رسالة «التثبيت من مصادر غير معروفة» اسمح بها للمتصفح مرة واحدة.</li>
+    <li>اضغط «تثبيت» وبعدها «فتح». التطبيق يشتغل بدون حساب وبدون إنترنت.</li>
+  </ol>
+  <div class="note">ملف APK من الموقع الرسمي للتطبيق وموقّع بنفس مفتاح المطوّر في كل إصدار، فالتحديثات الجاية هتتثبت فوق القديم عادي من غير ما تفقد بياناتك.</div>
+
+  <div class="links">
+    <a href="privacy.html">سياسة الخصوصية</a><span>·</span>
+    <a href="https://github.com/mongez-office/mongez">الكود المصدري</a><span>·</span>
+    <a href="mailto:ahmedr.pro111@gmail.com">تواصل معنا</a>
+  </div>
+  <p class="foot">كل المعالجة تتم على جهازك. لا حسابات، لا تتبع، لا إعلانات.</p>
+</div>
+<script>
+fetch('version.json').then(r=>r.json()).then(v=>{
+  document.getElementById('ver').textContent='الإصدار '+v.version;
+  const dd=document.getElementById('date');dd.textContent='صدر في ';const b=document.createElement('bdi');b.dir='ltr';b.textContent=v.date;dd.append(b);
+  if(v.apk)document.getElementById('apk').setAttribute('href',v.apk);
+  document.getElementById('hl').innerHTML=(v.highlights||[]).map(h=>'<li></li>').join('');
+  const ul=document.getElementById('hl');
+  (v.highlights||[]).forEach((h,i)=>ul.children[i].textContent=h);
+}).catch(()=>{document.getElementById('ver').textContent='أحدث إصدار';});
+</script>
+</body>
+</html>

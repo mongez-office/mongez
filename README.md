@@ -1,44 +1,24 @@
-# Mongez (مُنجِز) source code
+# مُنجِز (Mongez)
 
-Arabic-first office tools app. Everything runs on the device, no server, no ads, no tracking.
-Contact: ahmedr.pro111@gmail.com
+Arabic-first office tools app: clean tables, read text from images (offline OCR), summarize PDFs, invoices and price quotes with your logo, tafqeet, calculators and more. Everything runs on the device: no server, no account, no ads, no tracking.
 
-Live web app: https://mongez-office.github.io/mongez/ (APK: Mongez.apk in the same place).
+- Web app: https://mongez-office.github.io/mongez/
+- Download page (APK + install steps): https://mongez-office.github.io/mongez/download.html
+- Privacy policy: https://mongez-office.github.io/mongez/privacy.html
+- Contact: ahmedr.pro111@gmail.com
 
 ## What is in this repo
-- `mongez-source.zip`: the full project (web source, Capacitor config, Android project, lock file). Unzip it and follow the steps below.
-- `src/`: the readable web source (`main.js` UI, `logic.js` and `logic2.js` pure logic).
-- The files in the repo root (`index.html`, `app.js`, `style.css`, `sw.js`...) are the built web app served by GitHub Pages.
-- No keystore and no passwords are in this repo.
+- The repo root is the built web app served by GitHub Pages (`index.html`, `app.js`, `style.css`, `sw.js`, `ocr/`, `Mongez.apk`, ...).
+- `download.html` + `version.json`: the download landing page; it reads the current version and highlights from `version.json`.
+- `src/`: the readable web source (modules: `nav.js`, `tools.js`, `files.js`, `config.js`, `logic*.js`, `ui/`, `screens/`).
+- `mongez-source.zip`: the full project (web source, OCR assets, Capacitor config, Android project, lock file, build script). No keystore and no passwords anywhere in this repo.
 
-## Build the web app
-Needs Node 18+.
+## Build
+Unzip `mongez-source.zip`, then:
 ```
-cd mongez-source
 npm install
-npx esbuild src/main.js --bundle --minify --outfile=www/app.js --define:process.env.NODE_ENV='"production"'
-```
-Open `www/index.html` through any static server to test in a browser.
-
-## Build the Android APK
-Needs JDK 17 and the Android SDK (platform 36, build-tools 36.0.0). Set `ANDROID_HOME` and `JAVA_HOME`.
-```
+npm run build        # bundles src/ into www/app.js and copies ocr-assets/ into www/ocr/
 npx cap sync android
-cd android
-./gradlew assembleRelease bundleRelease
+cd android && ./gradlew assembleRelease bundleRelease
 ```
-Outputs: `android/app/build/outputs/apk/release/` and `.../bundle/release/`.
-Without a signing key the release APK is unsigned. To sign it, create your own keystore and put `android/key.properties`:
-```
-storeFile=/path/to/your.jks
-storePassword=...
-keyAlias=...
-keyPassword=...
-```
-Never commit that file or the keystore. Android only accepts updates signed with the same key, so keep your own key safe.
-
-## Layout
-- `src/logic.js`, `src/logic2.js`: tables, text summary, Arabic text, drafting, tafqeet, calculators, units, diff, invoice math, PDF writer.
-- `src/main.js`: screens and Capacitor plugins (Filesystem, Share, App).
-- `www/`: index.html, style.css, sw.js, manifest, icons, pdf.worker.min.js and the bundle.
-- `android/`: Capacitor Android project (package com.mongez.tasks).
+`version.json` is the single place for the version number, Android version code and release highlights; the web bundle and the Android build both read it. See the README inside the zip for signing and release steps.
