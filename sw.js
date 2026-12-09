@@ -1,4 +1,4 @@
-const C='mongez-v9';
+const C='mongez-v10';
 const A=['./','index.html','app.js','style.css','pdf.worker.min.js','manifest.webmanifest','icon-192.png','icon-512.png',
   'fonts/cairo_regular.ttf','fonts/cairo_semibold.ttf','fonts/cairo_bold.ttf'];
 // OCR engine and language models (~8 MB) are NOT precached; they are cached lazily
